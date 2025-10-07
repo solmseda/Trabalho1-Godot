@@ -1,0 +1,34 @@
+/Users/solseda/Faculdade/AI/trabalho1/godot_csharp/.godot/mono/temp/obj/Debug/Trabalho1AStar.csproj.AssemblyReference.cache
+/Users/solseda/Faculdade/AI/trabalho1/godot_csharp/.godot/mono/temp/obj/Debug/Trabalho1AStar.GeneratedMSBuildEditorConfig.editorconfig
+/Users/solseda/Faculdade/AI/trabalho1/godot_csharp/.godot/mono/temp/obj/Debug/Trabalho1AStar.AssemblyInfoInputs.cache
+/Users/solseda/Faculdade/AI/trabalho1/godot_csharp/.godot/mono/temp/obj/Debug/Trabalho1AStar.AssemblyInfo.cs
+/Users/solseda/Faculdade/AI/trabalho1/godot_csharp/.godot/mono/temp/obj/Debug/Trabalho1AStar.csproj.CoreCompileInputs.cache
+/Users/solseda/Faculdade/AI/trabalho1/godot_csharp/.godot/mono/temp/bin/Debug/Trabalho1AStar.deps.json
+/Users/solseda/Faculdade/AI/trabalho1/godot_csharp/.godot/mono/temp/bin/Debug/Trabalho1AStar.dll
+/Users/solseda/Faculdade/AI/trabalho1/godot_csharp/.godot/mono/temp/bin/Debug/Trabalho1AStar.pdb
+/Users/solseda/Faculdade/AI/trabalho1/godot_csharp/.godot/mono/temp/obj/Debug/Trabalho1AStar.dll
+/Users/solseda/Faculdade/AI/trabalho1/godot_csharp/.godot/mono/temp/obj/Debug/refint/Trabalho1AStar.dll
+/Users/solseda/Faculdade/AI/trabalho1/godot_csharp/.godot/mono/temp/obj/Debug/Trabalho1AStar.pdb
+/Users/solseda/Faculdade/AI/trabalho1/godot_csharp/.godot/mono/temp/obj/Debug/ref/Trabalho1AStar.dll
+/Users/solseda/Faculdade/AI/trabalho1/godot_csharp/.godot/mono/temp/bin/Debug/Trabalho1AStar.runtimeconfig.json
+/Users/solseda/Faculdade/AI/trabalho1/godot_csharp/.godot/mono/temp/bin/Debug/GodotSharp.dll
+/Users/solseda/Faculdade/AI/trabalho1/godot_csharp/.godot/mono/temp/bin/Debug/GodotSharpEditor.dll
+/Users/solseda/Faculdade/AI/trabalho1/godot_csharp/.godot/mono/temp/obj/Debug/Trabalho.E97FEE58.Up2Date
+/Users/solseda/Faculdade/AI/trabalho1/godot_csharp/.godot/mono/temp/obj/Debug/Trabalho1AStar.genruntimeconfig.cache
+/Users/solseda/Faculdade/AI/Trabalho1 Godot/.godot/mono/temp/bin/Debug/Trabalho1AStar.deps.json
+/Users/solseda/Faculdade/AI/Trabalho1 Godot/.godot/mono/temp/bin/Debug/Trabalho1AStar.runtimeconfig.json
+/Users/solseda/Faculdade/AI/Trabalho1 Godot/.godot/mono/temp/bin/Debug/Trabalho1AStar.dll
+/Users/solseda/Faculdade/AI/Trabalho1 Godot/.godot/mono/temp/bin/Debug/Trabalho1AStar.pdb
+/Users/solseda/Faculdade/AI/Trabalho1 Godot/.godot/mono/temp/bin/Debug/GodotSharp.dll
+/Users/solseda/Faculdade/AI/Trabalho1 Godot/.godot/mono/temp/bin/Debug/GodotSharpEditor.dll
+/Users/solseda/Faculdade/AI/Trabalho1 Godot/.godot/mono/temp/obj/Debug/Trabalho1AStar.csproj.AssemblyReference.cache
+/Users/solseda/Faculdade/AI/Trabalho1 Godot/.godot/mono/temp/obj/Debug/Trabalho1AStar.GeneratedMSBuildEditorConfig.editorconfig
+/Users/solseda/Faculdade/AI/Trabalho1 Godot/.godot/mono/temp/obj/Debug/Trabalho1AStar.AssemblyInfoInputs.cache
+/Users/solseda/Faculdade/AI/Trabalho1 Godot/.godot/mono/temp/obj/Debug/Trabalho1AStar.AssemblyInfo.cs
+/Users/solseda/Faculdade/AI/Trabalho1 Godot/.godot/mono/temp/obj/Debug/Trabalho1AStar.csproj.CoreCompileInputs.cache
+/Users/solseda/Faculdade/AI/Trabalho1 Godot/.godot/mono/temp/obj/Debug/Trabalho.E97FEE58.Up2Date
+/Users/solseda/Faculdade/AI/Trabalho1 Godot/.godot/mono/temp/obj/Debug/Trabalho1AStar.dll
+/Users/solseda/Faculdade/AI/Trabalho1 Godot/.godot/mono/temp/obj/Debug/refint/Trabalho1AStar.dll
+/Users/solseda/Faculdade/AI/Trabalho1 Godot/.godot/mono/temp/obj/Debug/Trabalho1AStar.pdb
+/Users/solseda/Faculdade/AI/Trabalho1 Godot/.godot/mono/temp/obj/Debug/Trabalho1AStar.genruntimeconfig.cache
+/Users/solseda/Faculdade/AI/Trabalho1 Godot/.godot/mono/temp/obj/Debug/ref/Trabalho1AStar.dll

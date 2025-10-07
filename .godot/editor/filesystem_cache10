@@ -1,0 +1,15 @@
+63f7b34db8d8cdea90c76aacccf841ec
+::res://::1759776540
+README.md::TextFile::-1::1759457218::0::1::::<><><>0<>0<><>::
+::res://Assets/::1759453573
+mapa_t1_instancia.txt::TextFile::-1::1759453573::0::1::::<><><>0<>0<><>::
+::res://Scenes/::1759453739
+Main.tscn::PackedScene::-1::1759457203::0::1::::<><><>0<>0<><>::res://Scripts/ControladorPrincipal.cs<>res://Scripts/VisualizadorMapa.cs
+::res://Scripts/::1759457873
+BuscaAEstrela.cs::CSharpScript::5256623771316571731::1759457750::0::1::::<><><>0<>0<><>::
+ControladorPrincipal.cs::CSharpScript::463794433291677379::1759458012::0::1::::<>Node<><>0<>0<><>::
+DadosMapa.cs::CSharpScript::8475383804182812941::1759457532::0::1::::<><><>0<>0<><>::
+EventosMundo.cs::CSharpScript::5742656657964225943::1759457168::0::1::::<><><>0<>0<><>::
+PlanejadorAgente.cs::CSharpScript::5916318365159492152::1759457476::0::1::::<><><>0<>0<><>::
+Runa.cs::CSharpScript::4792795128582114759::1759457087::0::1::::<><><>0<>0<><>::
+VisualizadorMapa.cs::CSharpScript::166846084422160571::1759776145::0::1::::<>Node2D<><>0<>0<><>::

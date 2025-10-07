@@ -1,0 +1,29 @@
+[gd_scene load_steps=3 format=3 uid="uid://trabalho1-main"]
+
+[ext_resource type="Script" path="res://Scripts/ControladorPrincipal.cs" id="1_controle"]
+[ext_resource type="Script" path="res://Scripts/VisualizadorMapa.cs" id="2_visual"]
+
+[node name="Principal" type="Node"]
+script = ExtResource("1_controle")
+CaminhoMapa = "res://Assets/mapa_t1_instancia.txt"
+CaminhoVisualizador = NodePath("VisualizadorMapa")
+CaminhoInfoLabel = NodePath("UI/RotuloInfo")
+
+[node name="VisualizadorMapa" type="Node2D" parent="."]
+script = ExtResource("2_visual")
+TamanhoCelula = 4
+DuracaoPasso = 0.15
+
+[node name="UI" type="CanvasLayer" parent="."]
+layer = 1
+
+[node name="RotuloInfo" type="Label" parent="UI"]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 520.0
+offset_bottom = 320.0
+size_flags_horizontal = 1
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 2
+text = "Carregando plano..."
