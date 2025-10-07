@@ -1,0 +1,13 @@
+# Godot editor cache and import artifacts
+.godot/
+*.import
+
+# Build outputs and generated files (C# / .NET)
+bin/
+obj/
+.mono/
+.vs/
+
+# Crash dumps and temporary files
+mono_crash.*
+*.tmp

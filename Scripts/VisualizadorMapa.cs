@@ -43,7 +43,7 @@ public partial class VisualizadorMapa : Node2D
 	private static readonly Color CorFronteira = new Color(1f, 0.84f, 0f, 0.4f);
 	private static readonly Color CorCaminho = new Color(0.86f, 0.07f, 0.23f, 0.45f);
 	private static readonly Color CorCaminhoCompleto = new Color(0.86f, 0.07f, 0.23f, 0.15f);
-	private static readonly Color CorAgente = new Color(1f, 0.55f, 0f);
+	private static readonly Color CorAgente = new Color(0f, 0f, 0f);
 
 	private DadosMapa? _mapa;
 	private ResumoPlano? _plano;

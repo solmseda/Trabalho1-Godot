@@ -1,25 +1,26 @@
 {
   "format": 1,
   "restore": {
-    "/Users/solseda/Faculdade/AI/Trabalho1 Godot/Trabalho1AStar.csproj": {}
+    "/home/sol/Faculdade/AI/t1/Trabalho1-Godot/Trabalho1AStar.csproj": {}
   },
   "projects": {
-    "/Users/solseda/Faculdade/AI/Trabalho1 Godot/Trabalho1AStar.csproj": {
+    "/home/sol/Faculdade/AI/t1/Trabalho1-Godot/Trabalho1AStar.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/solseda/Faculdade/AI/Trabalho1 Godot/Trabalho1AStar.csproj",
+        "projectUniqueName": "/home/sol/Faculdade/AI/t1/Trabalho1-Godot/Trabalho1AStar.csproj",
         "projectName": "Trabalho1AStar",
-        "projectPath": "/Users/solseda/Faculdade/AI/Trabalho1 Godot/Trabalho1AStar.csproj",
-        "packagesPath": "/Users/solseda/.nuget/packages/",
-        "outputPath": "/Users/solseda/Faculdade/AI/Trabalho1 Godot/.godot/mono/temp/obj/",
+        "projectPath": "/home/sol/Faculdade/AI/t1/Trabalho1-Godot/Trabalho1AStar.csproj",
+        "packagesPath": "/home/sol/.nuget/packages/",
+        "outputPath": "/home/sol/Faculdade/AI/t1/Trabalho1-Godot/.godot/mono/temp/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/Users/solseda/.nuget/NuGet/NuGet.Config"
+          "/home/sol/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
+          "/usr/lib/dotnet/library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -38,7 +39,7 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "9.0.300"
+        "SdkAnalysisLevel": "9.0.100"
       },
       "frameworks": {
         "net8.0": {
@@ -74,11 +75,11 @@
           "downloadDependencies": [
             {
               "name": "Microsoft.AspNetCore.App.Ref",
-              "version": "[8.0.19, 8.0.19]"
+              "version": "[8.0.20, 8.0.20]"
             },
             {
               "name": "Microsoft.NETCore.App.Ref",
-              "version": "[8.0.19, 8.0.19]"
+              "version": "[8.0.20, 8.0.20]"
             }
           ],
           "frameworkReferences": {
@@ -86,7 +87,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.304/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/9.0.110/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

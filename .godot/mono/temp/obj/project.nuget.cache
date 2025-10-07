@@ -1,14 +1,14 @@
 {
   "version": 2,
-  "dgSpecHash": "1r/UVHD+tIk=",
+  "dgSpecHash": "5RdaWI4c5eA=",
   "success": true,
-  "projectFilePath": "/Users/solseda/Faculdade/AI/Trabalho1 Godot/Trabalho1AStar.csproj",
+  "projectFilePath": "/home/sol/Faculdade/AI/t1/Trabalho1-Godot/Trabalho1AStar.csproj",
   "expectedPackageFiles": [
-    "/Users/solseda/.nuget/packages/godot.sourcegenerators/4.5.0/godot.sourcegenerators.4.5.0.nupkg.sha512",
-    "/Users/solseda/.nuget/packages/godotsharp/4.5.0/godotsharp.4.5.0.nupkg.sha512",
-    "/Users/solseda/.nuget/packages/godotsharpeditor/4.5.0/godotsharpeditor.4.5.0.nupkg.sha512",
-    "/Users/solseda/.nuget/packages/microsoft.netcore.app.ref/8.0.19/microsoft.netcore.app.ref.8.0.19.nupkg.sha512",
-    "/Users/solseda/.nuget/packages/microsoft.aspnetcore.app.ref/8.0.19/microsoft.aspnetcore.app.ref.8.0.19.nupkg.sha512"
+    "/home/sol/.nuget/packages/godot.sourcegenerators/4.5.0/godot.sourcegenerators.4.5.0.nupkg.sha512",
+    "/home/sol/.nuget/packages/godotsharp/4.5.0/godotsharp.4.5.0.nupkg.sha512",
+    "/home/sol/.nuget/packages/godotsharpeditor/4.5.0/godotsharpeditor.4.5.0.nupkg.sha512",
+    "/home/sol/.nuget/packages/microsoft.netcore.app.ref/8.0.20/microsoft.netcore.app.ref.8.0.20.nupkg.sha512",
+    "/home/sol/.nuget/packages/microsoft.aspnetcore.app.ref/8.0.20/microsoft.aspnetcore.app.ref.8.0.20.nupkg.sha512"
   ],
   "logs": []
 }
