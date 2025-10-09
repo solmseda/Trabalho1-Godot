@@ -36,14 +36,14 @@ public partial class VisualizadorMapa : Node2D
 		['#'] = new Color(0f, 0f, 0f),
 	};
 
-	private static readonly Color CorEvento = new Color(1f, 0.84f, 0f);
-	private static readonly Color CorInicio = new Color(1f, 0.87f, 0f);
-	private static readonly Color CorDestino = new Color(0.86f, 0.07f, 0.23f);
-	private static readonly Color CorVisitados = new Color(0.25f, 0.41f, 0.88f, 0.25f);
-	private static readonly Color CorFronteira = new Color(1f, 0.84f, 0f, 0.4f);
-	private static readonly Color CorCaminho = new Color(0.86f, 0.07f, 0.23f, 0.45f);
-	private static readonly Color CorCaminhoCompleto = new Color(0.86f, 0.07f, 0.23f, 0.15f);
-	private static readonly Color CorAgente = new Color(0f, 0f, 0f);
+	private static readonly Color CorEvento = new(1f, 0.84f, 0f);
+	private static readonly Color CorInicio = new(1f, 0.87f, 0f);
+	private static readonly Color CorDestino = new(0.86f, 0.07f, 0.23f);
+	private static readonly Color CorVisitados = new(0.25f, 0.41f, 0.88f, 0.25f);
+	private static readonly Color CorFronteira = new(1f, 0.84f, 0f, 0.4f);
+	private static readonly Color CorCaminho = new(0.86f, 0.07f, 0.23f, 0.45f);
+	private static readonly Color CorCaminhoCompleto = new(0.86f, 0.07f, 0.23f, 0.15f);
+	private static readonly Color CorAgente = new(1f, 0.55f, 0f);
 
 	private DadosMapa? _mapa;
 	private ResumoPlano? _plano;
@@ -55,14 +55,18 @@ public partial class VisualizadorMapa : Node2D
 	private float _acumuladorTempo;
 	private int _indiceQuadroExploracao;
 	private bool _executandoExploracao;
+	private bool _animandoCaminho;
+	private bool _resultadoMostrado;
 	private readonly HashSet<Vector2I> _visitadosAnimados = new();
 	private readonly HashSet<Vector2I> _fronteiraAnimada = new();
 	private Vector2I? _posicaoExploracaoAtual;
 	private bool _ajusteInicialRealizado;
 
+	public bool PlanoDisponivel => _plano is not null;
+
 	public override void _Ready()
 	{
-		SetProcess(false);
+		SetProcess(true);
 		if (GetViewport() is { } viewport)
 		{
 			viewport.SizeChanged += OnViewportSizeChanged;
@@ -77,23 +81,50 @@ public partial class VisualizadorMapa : Node2D
 		}
 	}
 
-	public void Inicializar(DadosMapa mapa, ResumoPlano plano)
+	public void CarregarMapa(DadosMapa mapa)
 	{
+		GD.Print("[VisualizadorMapa] Carregando mapa base.");
 		_mapa = mapa;
-		_plano = plano;
+		_plano = null;
 		_caminho.Clear();
-		_caminho.AddRange(plano.CaminhoCompleto);
+		_quadrosExploracao.Clear();
+		_executandoExploracao = false;
+		_animandoCaminho = false;
+		_resultadoMostrado = false;
+		_visitadosAnimados.Clear();
+		_fronteiraAnimada.Clear();
+		_posicaoExploracaoAtual = null;
+		_passoAtual = -1;
+		_indiceQuadroExploracao = -1;
 		_acumuladorTempo = 0f;
 		_tamanhoMapa = new Vector2(mapa.Colunas * TamanhoCelula, mapa.Linhas * TamanhoCelula);
 
-		PrepararQuadrosExploracao(plano);
-
-		_passoAtual = _executandoExploracao ? -1 : (_caminho.Count > 0 ? 0 : -1);
-
 		CriarTexturaBase();
-		SetProcess(_executandoExploracao || _caminho.Count > 1);
 		AjustarParaViewport();
 		QueueRedraw();
+		GD.Print("[VisualizadorMapa] Mapa carregado. Nenhum plano aplicado ainda.");
+	}
+
+	public void AplicarPlano(ResumoPlano plano)
+	{
+		GD.Print("[VisualizadorMapa] Aplicando novo plano.");
+		_plano = plano;
+		_caminho.Clear();
+		_caminho.AddRange(plano.CaminhoCompleto);
+		PrepararQuadrosExploracao(plano);
+
+		_executandoExploracao = false;
+		_animandoCaminho = false;
+		_resultadoMostrado = false;
+		_visitadosAnimados.Clear();
+		_fronteiraAnimada.Clear();
+		_posicaoExploracaoAtual = null;
+		_passoAtual = -1;
+		_indiceQuadroExploracao = -1;
+		_acumuladorTempo = 0f;
+
+		QueueRedraw();
+		GD.Print("[VisualizadorMapa] Plano aplicado. A espera de comando de animação/resultado.");
 	}
 
 	public override void _Process(double delta)
@@ -107,18 +138,24 @@ public partial class VisualizadorMapa : Node2D
 				if (!AvancarExploracao())
 				{
 					_executandoExploracao = false;
-					_visitadosAnimados.Clear();
-					_fronteiraAnimada.Clear();
-					_posicaoExploracaoAtual = null;
-					_passoAtual = _caminho.Count > 0 ? 0 : -1;
+					if (_caminho.Count > 0)
+					{
+						_animandoCaminho = true;
+						_resultadoMostrado = false;
+						_passoAtual = 0;
+					}
+					else
+					{
+						_animandoCaminho = false;
+						_passoAtual = -1;
+					}
 				}
 				QueueRedraw();
 			}
-
 			return;
 		}
 
-		if (_caminho.Count <= 1)
+		if (!_animandoCaminho || _caminho.Count <= 1)
 		{
 			return;
 		}
@@ -130,8 +167,13 @@ public partial class VisualizadorMapa : Node2D
 			if (_passoAtual < _caminho.Count - 1)
 			{
 				_passoAtual++;
-				QueueRedraw();
 			}
+			else
+			{
+				_animandoCaminho = false;
+				_resultadoMostrado = true;
+			}
+			QueueRedraw();
 		}
 	}
 
@@ -142,7 +184,12 @@ public partial class VisualizadorMapa : Node2D
 			DrawTextureRect(_texturaMapa, new Rect2(Vector2.Zero, _tamanhoMapa), false);
 		}
 
-		if (_mapa is null || _plano is null)
+		if (_mapa is null)
+		{
+			return;
+		}
+
+		if (_plano is null)
 		{
 			return;
 		}
@@ -161,7 +208,6 @@ public partial class VisualizadorMapa : Node2D
 				var centroExploracao = new Vector2(pos.X * TamanhoCelula + TamanhoCelula / 2f, pos.Y * TamanhoCelula + TamanhoCelula / 2f);
 				DrawCircle(centroExploracao, Mathf.Max(2, TamanhoCelula / 2f), CorAgente);
 			}
-
 			return;
 		}
 
@@ -171,9 +217,12 @@ public partial class VisualizadorMapa : Node2D
 			if (_passoAtual >= 0)
 			{
 				DesenharCaminho(CorCaminho, _caminho.Take(_passoAtual + 1));
-				var posAgente = _caminho[Mathf.Clamp(_passoAtual, 0, _caminho.Count - 1)];
-				var centro = new Vector2(posAgente.X * TamanhoCelula + TamanhoCelula / 2f, posAgente.Y * TamanhoCelula + TamanhoCelula / 2f);
-				DrawCircle(centro, Mathf.Max(2, TamanhoCelula / 2f), CorAgente);
+				if (!_resultadoMostrado)
+				{
+					var posAgente = _caminho[Mathf.Clamp(_passoAtual, 0, _caminho.Count - 1)];
+					var centro = new Vector2(posAgente.X * TamanhoCelula + TamanhoCelula / 2f, posAgente.Y * TamanhoCelula + TamanhoCelula / 2f);
+					DrawCircle(centro, Mathf.Max(2, TamanhoCelula / 2f), CorAgente);
+				}
 			}
 		}
 	}
@@ -297,10 +346,6 @@ public partial class VisualizadorMapa : Node2D
 	private void PrepararQuadrosExploracao(ResumoPlano plano)
 	{
 		_quadrosExploracao.Clear();
-		_visitadosAnimados.Clear();
-		_fronteiraAnimada.Clear();
-		_posicaoExploracaoAtual = null;
-		_indiceQuadroExploracao = -1;
 
 		bool primeiroSegmento = true;
 		foreach (var segmento in plano.Segmentos)
@@ -323,8 +368,6 @@ public partial class VisualizadorMapa : Node2D
 				_quadrosExploracao.Add(new QuadroExploracao(passo.Atual, passo.Fronteira));
 			}
 		}
-
-		_executandoExploracao = _quadrosExploracao.Count > 0;
 	}
 
 	private bool AvancarExploracao()
@@ -353,6 +396,69 @@ public partial class VisualizadorMapa : Node2D
 
 		_posicaoExploracaoAtual = quadro.Atual;
 		return true;
+	}
+
+	public void IniciarBuscaAnimada()
+	{
+		GD.Print("[VisualizadorMapa] Solicitação para iniciar animação da busca.");
+		if (_plano is null)
+		{
+			GD.PushWarning("Nenhum plano calculado. Gere o plano antes de animar a busca.");
+			return;
+		}
+
+		if (_quadrosExploracao.Count == 0)
+		{
+			MostrarResultadoFinal();
+			return;
+		}
+
+		_executandoExploracao = true;
+		_animandoCaminho = false;
+		_resultadoMostrado = false;
+		_indiceQuadroExploracao = -1;
+		_acumuladorTempo = 0f;
+		_visitadosAnimados.Clear();
+		_fronteiraAnimada.Clear();
+		_posicaoExploracaoAtual = null;
+		_passoAtual = -1;
+		QueueRedraw();
+		GD.Print("[VisualizadorMapa] Animação da busca iniciada.");
+	}
+
+	public void AnimarCaminhoOtimo()
+	{
+		GD.Print("[VisualizadorMapa] Solicitação para animar caminho ótimo.");
+		if (_plano is null || _caminho.Count == 0)
+		{
+			GD.PushWarning("Nenhum plano calculado. Gere o plano antes de animar o caminho.");
+			return;
+		}
+
+		_executandoExploracao = false;
+		_animandoCaminho = true;
+		_resultadoMostrado = false;
+		_acumuladorTempo = 0f;
+		_passoAtual = 0;
+		QueueRedraw();
+		GD.Print("[VisualizadorMapa] Animação do caminho ótimo iniciada.");
+	}
+
+	public void MostrarResultadoFinal()
+	{
+		GD.Print("[VisualizadorMapa] Solicitação para mostrar resultado final.");
+		if (_plano is null)
+		{
+			GD.PushWarning("Nenhum plano calculado. Gere o plano antes de exibir o resultado.");
+			return;
+		}
+
+		_executandoExploracao = false;
+		_animandoCaminho = false;
+		_resultadoMostrado = true;
+		_passoAtual = _caminho.Count > 0 ? _caminho.Count - 1 : -1;
+		QueueRedraw();
+		GD.Print("[VisualizadorMapa] Resultado final exibido.");
 	}
 
 	private void DesenharPosicoes(IEnumerable<Vector2I> posicoes, Color cor)
@@ -393,6 +499,6 @@ public partial class VisualizadorMapa : Node2D
 			Fronteira = Array.Empty<Vector2I>();
 		}
 
-		public static QuadroExploracao CriarReset() => new QuadroExploracao(true);
+		public static QuadroExploracao CriarReset() => new(true);
 	}
 }
